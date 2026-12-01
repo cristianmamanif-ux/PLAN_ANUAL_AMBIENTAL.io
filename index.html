@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Anual Ambiental - ACG SAC | ICPNA - UNMSM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#041510;color:#d1fae5;min-height:100vh}
+
+/* Header general con identidad verde oscuro */
+header{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px 25px;
+  border-bottom: 2px solid #10b981;
+  gap: 20px;
+  background: #072219;
+}
+.brand{display:flex;align-items:center;gap:12px;justify-self:start}
+.logo{width:56px;height:56px;object-fit:contain;border-radius:4px}
+.brand small{display:block;color:#86efac;font-size:11px;line-height:1.3}
+
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.center h1{font-size:18px;color:#34d399;letter-spacing:0.5px;margin-bottom:2px}
+.center h2{font-size:13px;margin:2px 0;color:#ecfdf5}
+.center p{font-size:11px;color:#86efac;margin:1px 0}
+.center em{color:#fde047}
+
+.episst{justify-self:end;display:flex;flex-direction:column;align-items:center;text-align:center}
+.episst b{color:#4ade80;font-size:18px;letter-spacing:0.5px;margin-bottom:2px}
+.episst span{display:block;color:#86efac;font-size:11px;line-height:1.3}
+
+/* Navegación */
+nav{padding:10px 20px 6px;background:#061d15}
+.navrow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.navrow button{border:0;padding:9px 5px;background:#0b3325;color:#d1fae5;cursor:pointer;border-radius:4px;font-size:12px;transition:all .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navrow button:hover,.navrow button.active{background:#10b981;color:#03140e;font-weight:700}
+
+main{margin:0 20px 15px;background:#03110c;border:1px solid #124432;min-height:calc(100vh - 180px);border-radius:6px;overflow:hidden}
+.home{height:100%;display:flex;flex-direction:column;padding:12px}
+.video-frame{width:100%;height:calc(100vh - 220px);min-height:480px;border:none;border-radius:6px;background:#000}
+
+/* Módulo y sidebar */
+.module{display:flex;min-height:calc(100vh - 180px);background:#041510}
+.sidebar{width:270px;background:#072219;border-right:1px solid #124432;flex-shrink:0;max-height:calc(100vh - 180px);overflow-y:auto}
+.sidebar h3{background:#0b3325;color:#34d399;padding:14px;font-size:13px;border-bottom:1px solid #124432;position:sticky;top:0;z-index:2}
+.sidebar button{display:block;width:100%;border:0;background:transparent;color:#86efac;text-align:left;padding:11px 14px;cursor:pointer;font-size:12px;border-bottom:1px solid rgba(255,255,255,0.03);transition:all .2s}
+.sidebar button:hover,.sidebar button.active{background:#0e412f;color:#34d399;font-weight:bold;padding-left:18px}
+.card{flex:1;background:#08281d;margin:20px;padding:25px;color:#ecfdf5;overflow:auto;border-radius:6px;border:1px solid #124432}
+.card h2{color:#34d399;font-size:19px;border-bottom:1px solid #124432;padding-bottom:10px;margin-bottom:16px}
+.card h3{color:#6ee7b7;font-size:15px;margin:16px 0 8px}
+.content{line-height:1.75;font-size:14px;color:#bbf7d0}
+.content p{margin-bottom:12px}
+.content ul{margin:8px 0 14px 20px}
+.content li{margin-bottom:6px}
+
+/* Layout dividido con imagen a la derecha */
+.split-container{
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:26px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+.split-text{
+  line-height:1.75;
+  font-size:13.5px;
+  color:#bbf7d0;
+}
+.split-text h4{color:#6ee7b7;font-size:14.5px;margin:12px 0 6px}
+.split-text h4:first-child{margin-top:0}
+.split-img-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:#072219;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #124432;
+  width:100%;
+  box-shadow:0 4px 16px rgba(0,0,0,0.45);
+}
+.split-img-wrap b{
+  color:#34d399;
+  font-size:11.5px;
+  margin-bottom:10px;
+  text-align:center;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.split-img-wrap small{
+  color:#86efac;
+  font-size:11px;
+  margin-top:8px;
+  text-align:center;
+}
+.split-img{
+  width:100%;
+  max-width:560px;
+  height:auto;
+  border-radius:6px;
+  border:1px solid #16523c;
+  box-shadow:0 4px 14px rgba(0,0,0,0.45);
+}
+
+/* Cajas informativas y badges */
+.info-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:14px 0;
+}
+.info-chip{
+  background:#072219;
+  border:1px solid #16523c;
+  border-left:3px solid #10b981;
+  border-radius:6px;
+  padding:10px 12px;
+}
+.info-chip small{display:block;color:#86efac;font-size:11px}
+.info-chip b{color:#ecfdf5;font-size:13px}
+
+/* Tablas */
+.content table,.doc-table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+.content th,.doc-table th{background:#0e412f;color:#34d399;padding:9px;text-align:left;border:1px solid #175740}
+.content td,.doc-table td{padding:8px 9px;border:1px solid #175740;color:#ecfdf5;vertical-align:top}
+.doc-table tr:nth-child(even) td{background:rgba(7,34,25,0.72)}
+
+/* Listas de Anexos y Programas */
+.program-list{display:flex;flex-direction:column;gap:10px;margin:15px 0;width:100%}
+.program-item{display:flex;align-items:center;justify-content:space-between;background:#072219;padding:12px 16px;border-radius:6px;border:1px solid #124432;width:100%}
+.program-item span{color:#ecfdf5;font-size:13px;font-weight:500}
+.btn-dl{
+  background:#0b3325;
+  color:#34d399;
+  border:1px solid #34d399;
+  padding:6px 13px;
+  border-radius:4px;
+  text-decoration:none;
+  font-size:11.5px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.btn-dl:hover{background:#10b981;color:#03140e}
+.badge-ctrl{background:#083827;color:#4ade80;border:1px solid #16a34a;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+
+/* Integrantes */
+.team-container{padding:35px 20px 40px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:calc(100vh - 200px)}
+.team-header{text-align:center;margin-bottom:35px}
+.team-header h2{font-size:26px;color:#34d399;letter-spacing:2px;text-transform:uppercase}
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;width:100%;max-width:1350px}
+.member-card{background:#072219;border:1px solid #124432;border-radius:10px;padding:26px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .2s,border-color .2s}
+.member-card:hover{border-color:#34d399;transform:translateY(-5px)}
+.member-photo-slot{width:130px;height:155px;background:#0b3325;border:2px solid #10b981;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,0.45)}
+.member-photo-slot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.member-name{font-size:13.5px;font-weight:600;color:#ecfdf5;margin-bottom:8px;line-height:1.4;min-height:40px;display:flex;align-items:center;justify-content:center}
+.member-code{font-size:12.5px;color:#4ade80;font-family:monospace;margin-bottom:4px}
+.member-role{font-size:11.5px;color:#86efac}
+
+/* Dashboard Ambiental en verde oscuro */
+.dash-container{padding:24px 30px;background:#020e0a;display:flex;flex-direction:column;gap:20px;min-height:100%}
+.dash-topbar{display:flex;justify-content:space-between;align-items:center}
+.dash-title-group{display:flex;align-items:center;gap:16px}
+.dash-cal-icon{width:48px;height:48px;border-radius:10px;background:#10b981;display:flex;align-items:center;justify-content:center;color:#03140e;font-size:26px;box-shadow:0 0 15px rgba(16,185,129,0.35)}
+.dash-titles h2{font-size:22px;color:#ffffff;font-weight:700;letter-spacing:0.3px}
+.dash-titles h3{font-size:14px;color:#a7f3d0;font-weight:400;margin:2px 0 4px}
+.dash-titles p{font-size:12.5px;color:#34d399;font-weight:500}
+.dash-top-right{display:flex;align-items:center;gap:18px}
+.dash-gen-date{display:flex;align-items:center;gap:8px;font-size:12px;color:#86efac}
+.dash-gen-date span b{color:#ffffff;display:block}
+.dash-year-pill{border:1px solid #10b981;color:#34d399;border-radius:30px;padding:7px 22px;font-size:14px;font-weight:700;background:#06291d;box-shadow:inset 0 0 10px rgba(16,185,129,0.2)}
+.dash-kpis{display:grid;grid-template-columns:repeat(5, 1fr);gap:16px}
+.kpi-card{background:#061e16;border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:16px;border:1px solid #144936;transition:transform .2s}
+.kpi-card:hover{transform:translateY(-2px)}
+.kpi-card.blue{border:1px solid #0d9488}.kpi-card.green{border:1px solid #16a34a}.kpi-card.amber{border:1px solid #d97706}.kpi-card.red{border:1px solid #dc2626}.kpi-card.purple{border:1px solid #059669}
+.kpi-ico{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.kpi-card.blue .kpi-ico{background:#084c46;color:#2dd4bf}.kpi-card.green .kpi-ico{background:#0b532b;color:#4ade80}.kpi-card.amber .kpi-ico{background:#5c3806;color:#fbbf24}.kpi-card.red .kpi-ico{background:#54121a;color:#f87171}.kpi-card.purple .kpi-ico{background:#064e3b;color:#34d399}
+.kpi-info small{display:block;font-size:12px;color:#86efac;margin-bottom:3px}
+.kpi-info b{display:block;font-size:26px;color:#ffffff;font-weight:700;line-height:1}
+.kpi-info span{display:block;font-size:11px;color:#6ee7b7;margin-top:4px}
+.dash-progress-box{background:#061e16;border:1px solid #144936;border-radius:10px;padding:16px 22px}
+.dash-progress-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#ffffff;margin-bottom:10px}
+.dash-progress-title span{display:flex;align-items:center;gap:8px;color:#34d399}
+.dash-prog-bar{width:100%;height:12px;background:#0b2d21;border-radius:10px;overflow:hidden}
+.dash-prog-fill{width:35%;height:100%;background:linear-gradient(90deg,#10b981,#4ade80);border-radius:10px}
+.dash-grid{display:grid;grid-template-columns:1.75fr 1.25fr;gap:20px}
+.dash-panel{background:#061e16;border:1px solid #144936;border-radius:10px;padding:18px 22px;display:flex;flex-direction:column}
+.dash-panel-header{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#ffffff;margin-bottom:14px}
+.dash-panel-header span.icon{color:#34d399;font-size:18px}
+.dash-table-wrap{overflow-x:auto;flex:1}
+.dtable{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.dtable th{padding:10px 8px;color:#86efac;font-weight:600;border-bottom:1px solid #144936}
+.dtable td{padding:10px 8px;color:#ecfdf5;border-bottom:1px solid #0c2e22}
+.dtable tr:last-child td{border-bottom:none}
+.pill{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;display:inline-block}
+.pill.completada{background:#083b26;color:#4ade80;border:1px solid #16a34a}
+.pill.en-proceso{background:#3d2c05;color:#fbbf24;border:1px solid #d97706}
+.pill.pendiente{background:#451218;color:#f87171;border:1px solid #dc2626}
+.btn-see-all{margin-top:14px;background:transparent;border:1px solid #10b981;color:#34d399;padding:9px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;width:fit-content;transition:all .2s}
+.btn-see-all:hover{background:#10b981;color:#03140e}
+.donut-section{display:flex;align-items:center;gap:24px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #144936}
+.donut-svg-wrap{position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.donut-ring{width:130px;height:130px;border-radius:50%;background:conic-gradient(#10b981 0% 35%,#4ade80 35% 60%,#f59e0b 60% 80%,#2dd4bf 80% 90%,#f43f5e 90% 100%);display:flex;align-items:center;justify-content:center}
+.donut-inner{width:78px;height:78px;background:#061e16;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-inner b{font-size:18px;color:#ffffff;line-height:1}
+.donut-inner small{font-size:9.5px;color:#86efac;margin-top:2px}
+.donut-legend{display:flex;flex-direction:column;gap:6px;flex:1;font-size:11.5px}
+.legend-row{display:flex;align-items:center;justify-content:space-between}
+.legend-label{display:flex;align-items:center;gap:8px;color:#d1fae5}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend-val{color:#86efac;font-size:11px}
+.bchart{display:flex;align-items:flex-end;justify-content:space-between;height:120px;padding:15px 0 5px;gap:6px;border-bottom:1px solid #144936;margin-bottom:12px}
+.bcol{display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end}
+.bstack{width:100%;max-width:14px;display:flex;flex-direction:column-reverse;border-radius:3px;overflow:hidden}
+.b-seg-done{background:#4ade80}.b-seg-prog{background:#f59e0b}.b-seg-wait{background:#f43f5e}
+.bcol small{font-size:9.5px;color:#86efac;margin-top:6px}
+.bchart-legend{display:flex;justify-content:center;gap:16px;font-size:11px;color:#a7f3d0;margin-bottom:16px}
+.bchart-legend span{display:flex;align-items:center;gap:6px}
+.safety-quote-card{background:linear-gradient(135deg, #073324, #052218);border:1px solid #10b981;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:16px;margin-top:auto}
+.shield-icon{width:42px;height:42px;border-radius:8px;background:#083b26;border:1px solid #4ade80;color:#4ade80;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.safety-quote-text{font-size:14px;color:#ffffff;font-weight:600;line-height:1.4}
+
+@media(max-width:1050px){
+  .dash-kpis{grid-template-columns:repeat(2, 1fr)}
+  .dash-grid{grid-template-columns:1fr}
+  .split-container{grid-template-columns:1fr}
+  .info-strip{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  header{grid-template-columns:1fr;text-align:center;gap:10px}
+  .brand,.episst{justify-content:center;justify-self:center;align-items:center;text-align:center}
+  .navrow{grid-template-columns:repeat(3,1fr)}
+  .module{flex-direction:column}.sidebar{width:100%;max-height:200px;overflow:auto}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .dash-topbar{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img id="unmsmLogo" class="logo" src="https://drive.google.com/thumbnail?id=11VJQZkElJEpY7lE6q_ucAJnbi3bezj7j&sz=w200" alt="UNMSM">
+    <div><strong>UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</strong>
+      <small>Universidad del Perú, Decana de América<br>Facultad de Ingeniería Industrial</small>
+    </div>
+  </div>
+  <div class="center">
+    <h1>PLAN ANUAL DE GESTIÓN AMBIENTAL (PAA)</h1>
+    <h2>EMPRESA: ARQUITECTURA Y CONTRATISTAS GENERALES SAC (ACG SAC) - OBRA ICPNA</h2>
+    <p>Curso: PREVENCIÓN Y CONTROL DE RIESGOS LABORALES Y AMBIENTALES</p>
+    <p><em>Docente: DR. EDITO ROJAS LINARES</em></p>
+  </div>
+  <div class="episst">
+    <b>EPISST</b>
+    <span>Escuela Profesional de Ingeniería<br>de Seguridad y Salud en el Trabajo</span>
+  </div>
+</header>
+
+<nav>
+ <div class="navrow" id="nav1"></div>
+ <div class="navrow" id="nav2"></div>
+</nav>
+<main id="main"></main>
+
+<script>
+const spreadSheets = [
+  { name: "1. Programa Anual de Gestión Ambiental (PAA 2026)", id: "1GmOr5S1dC7eg0yGaQ7uGxVqCzt2XfJEH" },
+  { name: "2. Programa Anual de Capacitación y Sensibilización Ambiental", id: "1ZWc3qzMVKzb3wn9BIm2Ld41w0mFWlceN" },
+  { name: "3. Programa de Inspecciones Ambientales en Obra", id: "1Z8MBGuwipBRCdO8MG942n1b7TZjHDzei" },
+  { name: "4. Programa de Monitoreo Ambiental (INACAL)", id: "1-1r6V8636sQZB2hGmlHHCAxQ6Qp2ksZl" }
+];
+
+const annexesList = [
+  "Anexo 1. Matriz ampliada de aspectos e impactos ambientales",
+  "Anexo 2. Evaluación de significancia de aspectos ambientales",
+  "Anexo 3. Registro de segregación y almacenamiento de residuos",
+  "Anexo 4. Trazabilidad de residuos de construcción y demolición (RCD)",
+  "Anexo 5. Control de residuos peligrosos (RESPEL) y manifiestos",
+  "Anexo 6. Gestión de RAEE y residuos especiales",
+  "Anexo 7. Control de consumo y reutilización de agua (meta 50 L/trab/día)",
+  "Anexo 8. Control de energía y combustibles",
+  "Anexo 9. Registro de humectación y control de polvo",
+  "Anexo 10. Control de ruido y vibraciones frente a receptores sensibles",
+  "Anexo 11. Prevención de contaminación del suelo y derrames",
+  "Anexo 12. Inventario y almacenamiento de sustancias químicas (HDS)",
+  "Anexo 13. Protección de flora, fauna y áreas verdes",
+  "Anexo 14. Inspección ambiental semanal de obra",
+  "Anexo 15. Plan y registro de monitoreo ambiental (INACAL)",
+  "Anexo 16. Matriz de capacitación y sensibilización ambiental",
+  "Anexo 17. Respuesta ante emergencias ambientales",
+  "Anexo 18. Reporte e investigación de incidentes ambientales",
+  "Anexo 19. Registro de quejas y comunicaciones ambientales",
+  "Anexo 20. Programa y lista de verificación de auditoría ambiental",
+  "Anexo 21. Registro de no conformidades y acciones correctivas",
+  "Anexo 22. Evaluación ambiental de contratistas y proveedores",
+  "Anexo 23. Criterios ambientales para compras y adquisiciones",
+  "Anexo 24. Control de documentos y registros ambientales",
+  "Anexo 25. Consolidado mensual de indicadores ambientales",
+  "Anexo 26. Plan mensual de actividades ambientales",
+  "Anexo 27. Verificación de cierre y desmovilización ambiental",
+  "Anexo 28. Matriz de cumplimiento de requisitos legales",
+  "Anexo 29. Inspección de almacenes y áreas de acopio",
+  "Anexo 30. Simulacro de emergencia ambiental",
+  "Anexo 31. Evaluación ambiental de cambios y actividades no rutinarias",
+  "Anexo 32. Acta de liberación ambiental de frentes de trabajo"
+];
+
+function secIntroduccion() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>0.1. Presentación del Plan Anual Ambiental (PAA)</h4>
+        <p>El Instituto Cultural Peruano Norteamericano (ICPNA) impulsa la modernización de su infraestructura académica en Lima Norte mediante el proyecto <b>"Demolición, Ampliación y Remodelación de las instalaciones de la Sede Lima – Norte"</b>, ejecutado por <b>ARQUITECTURA Y CONTRATISTAS GENERALES S.A.C. (ACG S.A.C.)</b>.</p>
+        <p>El presente Plan Anual de Gestión Ambiental establece los lineamientos técnicos, controles operacionales, programas preventivos y mecanismos de seguimiento necesarios para prevenir la contaminación, optimizar el uso de recursos naturales y asegurar el cumplimiento estricto de la normativa ambiental nacional y de los compromisos asumidos en el Informe Técnico Sustentatorio (ITS) aprobado por el MVCS.</p>
+      </div>
+      <div class="split-img-wrap">
+        <b>SEDE INSTITUCIONAL / VISTA GENERAL DEL PROYECTO</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1yGWLEE9p3fp8qr0VvdIqofmzudtu0iqj&sz=w1000" alt="Sede ICPNA">
+        <small>Proyecto de Demolición, Ampliación y Remodelación — Sede Lima Norte (Independencia)</small>
+      </div>
+    </div>
+  `;
+}
+
+function secProgramasVinculados() {
+  return `
+    <p>El Plan Anual Ambiental se operacionaliza mediante cuatro (04) programas de gestión mensualizados que garantizan la trazabilidad y el control continuo en obra:</p>
+    <div class="program-list">
+      ${spreadSheets.map(s => `
+        <div class="program-item">
+          <span>${s.name}</span>
+          <div style="display:flex;gap:8px">
+            <a class="btn-dl" href="https://docs.google.com/spreadsheets/d/${s.id}/export?format=xlsx" target="_blank" download>
+              ⬇ Descargar Excel
+            </a>
+            <a class="btn-dl" href="https://docs.google.com/spreadsheets/d/${s.id}/edit" target="_blank">
+              👁 Ver Hoja
+            </a>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function secTerminologia() {
+  return `
+    <h4>Terminología y Definiciones Ambientales</h4>
+    <ul>
+      <li><b>Aspecto Ambiental:</b> Elemento de las actividades, productos o servicios de una organización que interactúa o puede interactuar con el medio ambiente (ej. generación de RCD, emisión de PM10, consumo hídrico).</li>
+      <li><b>Impacto Ambiental:</b> Cambio en el medio ambiente, ya sea adverso o beneficioso, como resultado total o parcial de los aspectos ambientales de la obra.</li>
+      <li><b>DME (Depósito de Material Excedente):</b> Lugar debidamente autorizado por la autoridad competente para la disposición final ambientalmente segura de tierra y desmonte limpio.</li>
+      <li><b>ECA (Estándar de Calidad Ambiental):</b> Medida que establece el nivel de concentración o grado de elementos, sustancias o parámetros físicos, químicos y biológicos presentes en el aire, agua o suelo que no representa riesgo significativo para la salud ni el ambiente.</li>
+      <li><b>EO-RS (Empresa Operadora de Residuos Sólidos):</b> Persona jurídica inscrita en el Registro Autoritativo del MINAM encargada de la recolección, transporte, valorización y/o disposición final de residuos.</li>
+      <li><b>ITS (Informe Técnico Sustentatorio):</b> Instrumento de gestión ambiental complementario aprobado mediante Carta N.º 926-2021-VIVIENDA/VMCS-DGAA.</li>
+      <li><b>RCD:</b> Residuos de Construcción y Demolición regulados por el D.S. N.º 002-2022-VIVIENDA.</li>
+      <li><b>RESPEL:</b> Residuos Sólidos Peligrosos que presentan características de autocombustibilidad, explosividad, corrosividad, reactividad, toxicidad, radiactividad o patogenicidad.</li>
+    </ul>
+  `;
+}
+
+function secAlcance() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>1.1. Ámbito de Aplicación en Tres Dimensiones</h4>
+        <p>El Plan Anual Ambiental de <b>Arquitectura y Contratistas Generales S.A.C. (ACG S.A.C.)</b> es de cumplimiento obligatorio para la obra <b>"Demolición, Ampliación y Remodelación de las instalaciones de la Sede Lima - Norte"</b> del Instituto Cultural Peruano Norteamericano (ICPNA), en el distrito de Independencia, Lima.</p>
+        <ul>
+          <li><b>Dimensión Subjetiva:</b> Comprende a personal directivo, administrativo, operativo, contratistas, subcontratistas, proveedores, consultores y visitantes, sin distinción de régimen laboral o permanencia.</li>
+          <li><b>Dimensión Objetiva:</b> Abarca todas las actividades rutinarias y no rutinarias (demolición controlada con corte diamantado, excavación, estructuras, remodelación e instalaciones) e instalaciones temporales.</li>
+          <li><b>Dimensión Temporal:</b> Rige desde la toma de posesión del terreno hasta la entrega formal y desmovilización ambiental ante el ICPNA.</li>
+        </ul>
+        <div class="info-strip">
+          <div class="info-chip"><small>Instrumento Ambiental</small><b>ITS - Carta N.º 926-2021</b></div>
+          <div class="info-chip"><small>Norma Sectorial</small><b>D.S. N.º 002-2022-VIVIENDA</b></div>
+          <div class="info-chip"><small>Procedimiento Base</small><b>SSOMA - PROC - 002</b></div>
+        </div>
+      </div>
+      <div class="split-img-wrap">
+        <b>ÁMBITO DE APLICACIÓN Y ZONA DE TRABAJO EN OBRA</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1oHDzLXeF8gPQJGbO9nsTZztYq6U8t42m&sz=w1000" alt="Ámbito de Aplicación">
+        <small>Obra: Demolición, Ampliación y Remodelación de la Sede Lima - Norte (Independencia, Lima)</small>
+      </div>
+    </div>
+
+    <div class="split-container">
+      <div class="split-text">
+        <h4>1.2. Ubicación Estratégica y Zonificación de Frentes</h4>
+        <p>El proyecto se emplaza en una zona urbana consolidada entre la <b>Av. Carlos Izaguirre</b> y la <b>Av. Panamericana Norte</b>, coexistiendo con aulas y oficinas administrativas activas del campus ICPNA.</p>
+        <p>Por ello, la zonificación separa estrictamente los frentes de demolición y acopio de RCD respecto de los pabellones académicos en funcionamiento mediante cerramientos rígidos acústicos y antipolvo.</p>
+      </div>
+      <div class="split-img-wrap">
+        <b>FIGURA 1 Y 3. UBICACIÓN ESQUEMÁTICA Y FRENTES TEMPORALES</b>
+        <svg viewBox="0 0 540 270" style="width:100%;max-width:540px;border-radius:6px;background:#03120d;border:1px solid #16523c">
+          <rect x="0" y="20" width="540" height="28" fill="#0b3325"/>
+          <text x="270" y="38" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">AV. CARLOS IZAGUIRRE (Eje Vial / Tránsito Urbano)</text>
+          <rect x="20" y="48" width="32" height="222" fill="#0b3325"/>
+          <text x="36" y="160" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 36 160)">PANAMERICANA NORTE</text>
+
+          <rect x="70" y="62" width="445" height="190" rx="8" fill="#072219" stroke="#4ade80" stroke-width="2"/>
+          <text x="292" y="80" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">CAMPUS ICPNA — SEDE LIMA NORTE (INDEPENDENCIA)</text>
+
+          <rect x="85" y="92" width="175" height="145" rx="6" fill="#0a3b2c" stroke="#2dd4bf" stroke-width="1.5"/>
+          <text x="172" y="135" fill="#ecfdf5" font-size="11" font-weight="bold" text-anchor="middle">PABELLONES EN SERVICIO</text>
+          <text x="172" y="152" fill="#a7f3d0" font-size="9.5" text-anchor="middle">Aulas y Atención (Receptor Sensible)</text>
+          <rect x="105" y="170" width="135" height="24" rx="4" fill="#052118" stroke="#4ade80"/>
+          <text x="172" y="186" fill="#4ade80" font-size="9.5" font-weight="bold" text-anchor="middle">Barrera Acústica y Antipolvo</text>
+
+          <rect x="275" y="92" width="225" height="145" rx="6" fill="#133326" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <text x="387" y="110" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">FRENTE DE OBRA ACG S.A.C.</text>
+          <rect x="288" y="120" width="95" height="45" rx="4" fill="#072219" stroke="#f87171"/>
+          <text x="335" y="140" fill="#fca5a5" font-size="9" font-weight="bold" text-anchor="middle">Demolición y</text>
+          <text x="335" y="152" fill="#fca5a5" font-size="9" text-anchor="middle">Ampliación</text>
+
+          <rect x="392" y="120" width="95" height="45" rx="4" fill="#072219" stroke="#4ade80"/>
+          <text x="439" y="140" fill="#6ee7b7" font-size="9" font-weight="bold" text-anchor="middle">Acopio RCD y</text>
+          <text x="439" y="152" fill="#6ee7b7" font-size="9" text-anchor="middle">Estación Residuos</text>
+
+          <rect x="288" y="175" width="95" height="48" rx="4" fill="#072219" stroke="#c084fc"/>
+          <text x="335" y="196" fill="#d8b4fe" font-size="9" font-weight="bold" text-anchor="middle">Almacén RESPEL</text>
+          <text x="335" y="208" fill="#d8b4fe" font-size="8.5" text-anchor="middle">Contención 110%</text>
+
+          <rect x="392" y="175" width="95" height="48" rx="4" fill="#072219" stroke="#2dd4bf"/>
+          <text x="439" y="196" fill="#5eead4" font-size="9" font-weight="bold" text-anchor="middle">Poza Decantación</text>
+          <text x="439" y="208" fill="#5eead4" font-size="8.5" text-anchor="middle">y Lavado Ruedas</text>
+        </svg>
+        <small>Distribución esquemática de áreas intervenidas e instalaciones auxiliares controladas</small>
+      </div>
+    </div>
+
+    <table class="doc-table">
+      <thead><tr><th>Etapa Constructiva</th><th>Actividades Principales</th><th>Aspectos Ambientales Asociados</th></tr></thead>
+      <tbody>
+        <tr><td><b>a) Preliminares</b></td><td>Cerramientos acústicos/antipolvo, desvío de redes, almacenes temporales</td><td>Residuos de instalación, ruido inicial y tránsito vehicular</td></tr>
+        <tr><td><b>b) Demolición</b></td><td>Demolición selectiva de losas, vigas, columnas y corte diamantado sin vibración</td><td>Material particulado (PM10/PM2.5), ruido, RCD y riesgo de derrames</td></tr>
+        <tr><td><b>c) Excavación</b></td><td>Excavaciones masivas y de zanjas, entibados y cimentaciones profundas</td><td>Polvo fugitivo, excedentes de tierra a DME autorizado, ruido</td></tr>
+        <tr><td><b>d) Estructuras</b></td><td>Encofrado, habilitación de acero y vaciado de concreto masivo</td><td>Aguas alcalinas de lavado de mixer, residuos de madera/acero, consumo de agua</td></tr>
+        <tr><td><b>e) Remodelación</b></td><td>Tabiquería drywall, redes eléctricas, sanitarias, HVAC, contra incendios y data</td><td>Residuos de drywall, cables, empaques, RAEE y consumo eléctrico</td></tr>
+        <tr><td><b>f) Acabados y Cierre</b></td><td>Acabados finos, desmantelamiento de campamentos y desalojo final a DME</td><td>Residuos peligrosos (pinturas, solventes) y liberación ambiental de áreas</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function secLineaBase() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>2.1. Diagnóstico Ambiental Inicial y Viabilidad (ITS)</h4>
+        <p>El proyecto cuenta con la conformidad ambiental de la Dirección General de Asuntos Ambientales del Ministerio de Vivienda, Construcción y Saneamiento (MVCS) mediante la <b>Carta N.º 926-2021-VIVIENDA/VMCS-DGAA</b> e <b>Informe N.º 296-2021-VMCS-DGAA-DEIA</b>, que aprueba el Informe Técnico Sustentatorio (ITS) determinando que la obra no generará impactos negativos significativos bajo los controles previstos.</p>
+        <h4>2.2. Área de Influencia y Entorno Físico-Social</h4>
+        <ul>
+          <li><b>Área de Influencia Directa (AID):</b> Predio de la Sede Lima Norte del ICPNA, accesos vehiculares inmediatos y frentes de obra donde inciden directamente polvo, ruido y vibraciones.</li>
+          <li><b>Área de Influencia Indirecta (AII):</b> Entorno urbano inmediato en Independencia (viviendas colindantes, comercios, Av. Carlos Izaguirre y Panamericana Norte).</li>
+          <li><b>Receptores Sensibles Prioritarios:</b> Aulas y oficinas del propio campus ICPNA en funcionamiento, estudiantes, docentes y vecinos colindantes.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>MAPA DE RIESGOS Y PUNTOS DE CONTROL AMBIENTAL EN OBRA</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=13JaZLieIhS747xKERBRmtZ2jNqIEAG9Q&sz=w1000" alt="Mapa de Riesgos y Control Ambiental">
+        <small>Evaluación espacial de entorno urbano consolidado y puntos de control perimetral</small>
+      </div>
+    </div>
+
+    <div class="split-container">
+      <div class="split-text">
+        <h4>2.3. Resultados de Línea Base: Aire y Ruido frente a los ECA</h4>
+        <p>La caracterización inicial establece los valores basales previos a obra frente a los Estándares de Calidad Ambiental (ECA):</p>
+        <ul>
+          <li><b>Calidad del Aire (D.S. N.º 003-2017-MINAM):</b> PM10 basal de <b>68,4 µg/m³</b> (ECA 24h: 100 µg/m³) y PM2.5 basal de <b>29,1 µg/m³</b> (ECA 24h: 50 µg/m³).</li>
+          <li><b>Ruido Ambiental Diurno (D.S. N.º 085-2003-PCM):</b> En zona residencial/educativa (ECA 60 dBA) los puntos perimetrales registran entre <b>58,2 y 64,5 dBA</b> debido al tráfico urbano preexistente, exigiendo pantallas acústicas estrictas.</li>
+          <li><b>Clima y Suelo:</b> Clima árido semicálido (15–28 °C), vientos predominantes S y SO (2,5–4,2 m/s) y suelo aluvial gravoso-arenoso del valle del Rímac con napa freática profunda (&gt;15 m).</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>FIGURAS 5 Y 6. LÍNEA BASE REFERENCIAL FRENTE A LOS ECA</b>
+        <svg viewBox="0 0 540 255" style="width:100%;max-width:540px;border-radius:6px;background:#03120d;border:1px solid #16523c">
+          <text x="135" y="22" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">CALIDAD DE AIRE (µg/m³ - 24h)</text>
+          <line x1="30" y1="205" x2="245" y2="205" stroke="#2d6a4f" stroke-width="1.5"/>
+          <rect x="48" y="95" width="32" height="110" fill="#4ade80" rx="3"/>
+          <text x="64" y="89" fill="#4ade80" font-size="9.5" font-weight="bold" text-anchor="middle">68.4</text>
+          <rect x="84" y="45" width="32" height="160" fill="#0b3325" stroke="#2dd4bf" rx="3"/>
+          <text x="100" y="39" fill="#2dd4bf" font-size="9.5" font-weight="bold" text-anchor="middle">100</text>
+          <text x="82" y="220" fill="#d1fae5" font-size="10" font-weight="bold" text-anchor="middle">PM10</text>
+
+          <rect x="148" y="158" width="32" height="47" fill="#4ade80" rx="3"/>
+          <text x="164" y="152" fill="#4ade80" font-size="9.5" font-weight="bold" text-anchor="middle">29.1</text>
+          <rect x="184" y="125" width="32" height="80" fill="#0b3325" stroke="#2dd4bf" rx="3"/>
+          <text x="200" y="119" fill="#2dd4bf" font-size="9.5" font-weight="bold" text-anchor="middle">50</text>
+          <text x="182" y="220" fill="#d1fae5" font-size="10" font-weight="bold" text-anchor="middle">PM2.5</text>
+
+          <line x1="270" y1="15" x2="270" y2="235" stroke="#16523c" stroke-width="1.5"/>
+
+          <text x="405" y="22" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">RUIDO AMBIENTAL DIURNO (dBA)</text>
+          <line x1="290" y1="205" x2="520" y2="205" stroke="#2d6a4f" stroke-width="1.5"/>
+          <line x1="290" y1="95" x2="520" y2="95" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="515" y="89" fill="#f87171" font-size="9" font-weight="bold" text-anchor="end">ECA Zona Especial/Res: 60 dBA</text>
+
+          <rect x="315" y="99" width="38" height="106" fill="#4ade80" rx="3"/>
+          <text x="334" y="92" fill="#4ade80" font-size="9" font-weight="bold" text-anchor="middle">58.2</text>
+          <text x="334" y="220" fill="#d1fae5" font-size="9.5" text-anchor="middle">Aulas ICPNA</text>
+
+          <rect x="385" y="92" width="38" height="113" fill="#fbbf24" rx="3"/>
+          <text x="404" y="85" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">61.8</text>
+          <text x="404" y="220" fill="#d1fae5" font-size="9.5" text-anchor="middle">Lindero Sur</text>
+
+          <rect x="455" y="86" width="38" height="119" fill="#fbbf24" rx="3"/>
+          <text x="474" y="79" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">64.5</text>
+          <text x="474" y="220" fill="#d1fae5" font-size="9.5" text-anchor="middle">Av. Izaguirre</text>
+
+          <rect x="130" y="236" width="10" height="10" fill="#4ade80"/>
+          <text x="145" y="245" fill="#d1fae5" font-size="9.5">Línea Base Conforme</text>
+          <rect x="260" y="236" width="10" height="10" fill="#fbbf24"/>
+          <text x="275" y="245" fill="#d1fae5" font-size="9.5">Influencia Tráfico Urbano</text>
+          <rect x="405" y="236" width="10" height="10" fill="#0b3325" stroke="#2dd4bf"/>
+          <text x="420" y="245" fill="#d1fae5" font-size="9.5">Límite ECA</text>
+        </svg>
+        <small>Comparativa de línea base inicial frente a D.S. N.º 003-2017-MINAM y D.S. N.º 085-2003-PCM</small>
+      </div>
+    </div>
+  `;
+}
+
+function secPolitica() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>3.1. Política Integrada de Seguridad, Salud Ocupacional y Medio Ambiente</h4>
+        <p><b>ACG S.A.C.</b> desarrolla sus actividades de ingeniería y construcción comprometida con la protección del medio ambiente, la prevención de la contaminación y el uso sostenible de los recursos naturales, integrando la gestión ambiental a la seguridad y salud ocupacional.</p>
+        <h4>3.2. Diez Compromisos Ambientales Clave</h4>
+        <ul>
+          <li><b>Cumplimiento Legal:</b> Cumplir la legislación ambiental vigente (Ley N.º 28611, D.L. N.º 1278, D.S. N.º 002-2022-VIVIENDA) y los compromisos del ITS del ICPNA.</li>
+          <li><b>Prevención de la Contaminación:</b> Controlar en fuente el material particulado, ruido, vibraciones, vertimientos y residuos de demolición.</li>
+          <li><b>Uso Eficiente de Recursos:</b> Optimizar el consumo de agua potable (meta &le; 50 L/trabajador/día), energía eléctrica, combustibles y materiales.</li>
+          <li><b>Gestión Integral de Residuos:</b> Segregar al 100 % en fuente (NTP 900.058) y valorizar al menos el 30 % de los RCD.</li>
+          <li><b>Preparación ante Emergencias y Mejora Continua:</b> Mantener brigadas equipadas contra derrames, capacitar al 100 % del personal y auditar continuamente el sistema bajo ciclo PHVA (ISO 14001:2015).</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>DOCUMENTO OFICIAL — POLÍTICA INTEGRADA SSOMA DE ACG S.A.C.</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1DHEMLTtvjkp7zNAJp4ffqS4F3e_4PCiZ&sz=w1000" alt="Política Integrada SSOMA">
+        <small>Política firmada por la Alta Dirección, difundida en inducción y exhibida en todos los frentes</small>
+      </div>
+    </div>
+  `;
+}
+
+function secObjetivos() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>4.1. Alineación Estratégica y Metas Cuantitativas</h4>
+        <p>Los objetivos ambientales traducen los compromisos de la Política Integrada en metas medibles, verificables y con responsables definidos para cada etapa de la obra ICPNA Sede Lima Norte.</p>
+        <p>El seguimiento se realiza mensualmente en el tablero de indicadores ambientales y se revisa trimestralmente con la Gerencia de Operaciones y la supervisión del cliente.</p>
+      </div>
+      <div class="split-img-wrap">
+        <b>FIGURA 12. ALINEACIÓN ENTRE POLÍTICA, OBJETIVOS Y METAS</b>
+        <svg viewBox="0 0 540 165" style="width:100%;max-width:540px;border-radius:6px;background:#03120d;border:1px solid #16523c">
+          <rect x="15" y="42" width="110" height="80" rx="8" fill="#0a3b2c" stroke="#34d399" stroke-width="1.5"/>
+          <text x="70" y="75" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">POLÍTICA</text>
+          <text x="70" y="92" fill="#d1fae5" font-size="9.5" text-anchor="middle">Integrada SSOMA</text>
+
+          <line x1="125" y1="82" x2="145" y2="82" stroke="#4ade80" stroke-width="2"/>
+
+          <rect x="148" y="42" width="115" height="80" rx="8" fill="#0a3b2c" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="205" y="75" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">OBJETIVOS</text>
+          <text x="205" y="92" fill="#d1fae5" font-size="9.5" text-anchor="middle">8 Ejes Ambientales</text>
+
+          <line x1="263" y1="82" x2="283" y2="82" stroke="#4ade80" stroke-width="2"/>
+
+          <rect x="285" y="42" width="115" height="80" rx="8" fill="#0a3b2c" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="342" y="75" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">METAS ANUALES</text>
+          <text x="342" y="92" fill="#d1fae5" font-size="9.5" text-anchor="middle">Cuantificables (%)</text>
+
+          <line x1="400" y1="82" x2="420" y2="82" stroke="#4ade80" stroke-width="2"/>
+
+          <rect x="422" y="42" width="105" height="80" rx="8" fill="#0a3b2c" stroke="#2dd4bf" stroke-width="1.5"/>
+          <text x="474" y="75" fill="#2dd4bf" font-size="11" font-weight="bold" text-anchor="middle">INDICADORES</text>
+          <text x="474" y="92" fill="#d1fae5" font-size="9.5" text-anchor="middle">Control Mensual</text>
+        </svg>
+        <small>Cascada de despliegue ambiental desde la Política hasta los KPIs operativos</small>
+      </div>
+    </div>
+
+    <table class="doc-table">
+      <thead><tr><th>Objetivo Ambiental</th><th>Meta Cuantitativa</th><th>Indicador de Seguimiento</th><th>Frecuencia</th></tr></thead>
+      <tbody>
+        <tr><td><b>Gestión Integral de Residuos</b></td><td>100 % segregación en fuente; &ge; 30 % valorización de RCD; 100 % disposición EO-RS</td><td>% Residuos segregados y % RCD valorizados</td><td>Mensual</td></tr>
+        <tr><td><b>Uso Eficiente del Agua</b></td><td>Consumo &le; 50 L/trabajador/día; 100 % recirculación en humectación/curado</td><td>Consumo específico (L/trabajador/día)</td><td>Mensual</td></tr>
+        <tr><td><b>Uso Eficiente de Energía</b></td><td>Reducción &ge; 10 % consumo kWh/m²; 100 % luminarias LED y control de ralentí</td><td>Índice consumo energético y horas ralentí</td><td>Mensual</td></tr>
+        <tr><td><b>Calidad de Aire y Polvo</b></td><td>100 % monitoreos PM10/PM2.5 conformes con ECA; 100 % volquetes entoldados</td><td>% Puntos conformes ECA Aire</td><td>Trimestral</td></tr>
+        <tr><td><b>Control de Ruido y Vibraciones</b></td><td>100 % monitoreos dentro de ECA diurno; 0 quejas sin atención en &lt; 24 h</td><td>% Monitoreos conformes ECA Ruido</td><td>Trimestral</td></tr>
+        <tr><td><b>Prevención de Derrames</b></td><td>0 derrames significativos en suelo o alcantarillado; 100 % kits operativos</td><td>N.º de incidentes ambientales con derrame</td><td>Mensual</td></tr>
+        <tr><td><b>Capacitación Ambiental</b></td><td>100 % personal inducido; &ge; 95 % asistencia a charlas y simulacros</td><td>% Cumplimiento matriz de capacitación</td><td>Mensual</td></tr>
+        <tr><td><b>Inspecciones y Auditorías</b></td><td>100 % inspecciones semanales ejecutadas; &ge; 90 % cierre de acciones en plazo</td><td>% Cumplimiento programa inspecciones/auditorías</td><td>Semanal / Semestral</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function secMarcoLegal() {
+  return `
+    <p>ACG S.A.C. mantiene actualizada su Matriz de Identificación y Evaluación de Requisitos Legales Ambientales (Anexo 28), verificando periódicamente su cumplimiento:</p>
+    <table class="doc-table">
+      <thead><tr><th>Norma Legal / Estándar</th><th>Título / Ámbito de Aplicación</th><th>Obligación Clave en la Obra ICPNA</th></tr></thead>
+      <tbody>
+        <tr><td><b>Ley N.º 28611</b></td><td>Ley General del Ambiente</td><td>Principios de prevención, responsabilidad ambiental y cumplimiento de ECA/LMP</td></tr>
+        <tr><td><b>Ley N.º 27446 y D.S. N.º 019-2009-MINAM</b></td><td>Ley del SEIA y su Reglamento</td><td>Cumplimiento estricto de las medidas del ITS aprobado (Carta N.º 926-2021-VIVIENDA)</td></tr>
+        <tr><td><b>D.L. N.º 1278 y D.S. N.º 014-2017-MINAM</b></td><td>Ley de Gestión Integral de Residuos Sólidos (mod. D.S. 001-2022-MINAM)</td><td>Segregación obligatoria, almacenamiento seguro y disposición con EO-RS autorizada</td></tr>
+        <tr><td><b>D.S. N.º 002-2022-VIVIENDA</b></td><td>Reglamento de Gestión y Manejo de Residuos de Construcción y Demolición</td><td>Minimización, valorización (&ge;30 %) y trazabilidad hacia escombreras/DME autorizados</td></tr>
+        <tr><td><b>NTP 900.058:2019</b></td><td>Código de Colores para el Almacenamiento de Residuos Sólidos</td><td>Implementación de estaciones ecológicas estandarizadas en todos los frentes</td></tr>
+        <tr><td><b>D.S. N.º 003-2017-MINAM</b></td><td>Estándares de Calidad Ambiental (ECA) para Aire</td><td>Monitoreo trimestral de PM10, PM2.5 y gases de combustión en perímetro</td></tr>
+        <tr><td><b>D.S. N.º 085-2003-PCM</b></td><td>Reglamento de Estándares Nacionales de Calidad Ambiental para Ruido</td><td>Control horario, pantallas acústicas y monitoreo frente a aulas ICPNA y viviendas</td></tr>
+        <tr><td><b>D.S. N.º 004-2017-MINAM y D.S. 010-2019-VIVIENDA</b></td><td>ECA para Agua y Valores Máximos Admisibles (VMA)</td><td>Decantación de aguas de lavado de mixer y prohibición de vertimientos a alcantarillado</td></tr>
+        <tr><td><b>ISO 14001:2015 y Norma G.050</b></td><td>Sistemas de Gestión Ambiental y Seguridad durante la Construcción</td><td>Mejora continua PHVA, control operacional, orden y limpieza en obra</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function secAspectos() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>6.1. Metodología de Evaluación de Aspectos e Impactos (SSOMA-PROC-002)</h4>
+        <p>La identificación y evaluación de aspectos ambientales se estructura en tres fases continuas alineadas con la norma <b>ISO 14001:2015</b>:</p>
+        <ul>
+          <li><b>Fase 1 — Mapeo de Procesos:</b> Desagregación en procesos estratégicos (planificación, compras), operativos (demolición, excavación, concreto, acabados, desalojo) y de apoyo (maestranza, almacenes, logística).</li>
+          <li><b>Fase 2 — Identificación Aspecto–Impacto:</b> Determinación de interacciones en condiciones normales, anormales y de emergencia (polvo, ruido, RCD, efluentes alcalinos, consumo de recursos, derrames).</li>
+          <li><b>Fase 3 — Valoración de Significancia:</b> Calificación ponderada por Severidad (S), Frecuencia (F), Extensión (E) y Requisito Legal (RL), definiendo controles operacionales obligatorios para todo aspecto significativo.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>MATRIZ DE ASPECTOS E IMPACTOS AMBIENTALES EN OBRA</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=15uKxXyM6C83FdbhOzenNr5y_xcIEnG_J&sz=w1000" alt="Matriz de Aspectos Ambientales">
+        <small>Evaluación sistemática por actividad constructiva y determinación de controles operacionales</small>
+      </div>
+    </div>
+
+    <table class="doc-table">
+      <thead><tr><th>Actividad Constructiva</th><th>Aspecto Ambiental</th><th>Impacto Ambiental Potencial</th><th>Significancia</th><th>Control Operacional Principal</th></tr></thead>
+      <tbody>
+        <tr><td>Demolición y corte diamantado</td><td>Emisión de material particulado (PM10/PM2.5)</td><td>Alteración de la calidad del aire local</td><td><b>ALTA (Significativo)</b></td><td>Humectación continua, mallas raschel y corte húmedo</td></tr>
+        <tr><td>Demolición y uso de rotomartillos</td><td>Generación de ruido y vibraciones</td><td>Perturbación acústica a aulas ICPNA y vecinos</td><td><b>ALTA (Significativo)</b></td><td>Pantallas acústicas, horarios restringidos y equipos silenciados</td></tr>
+        <tr><td>Demolición y excavación</td><td>Generación de residuos de construcción (RCD)</td><td>Ocupación de suelo y sobrecarga de rellenos</td><td><b>ALTA (Significativo)</b></td><td>Segregación, valorización &ge;30 % y transporte con EO-RS a DME</td></tr>
+        <tr><td>Vaciado y lavado de mixer</td><td>Generación de efluentes alcalinos con sólidos</td><td>Contaminación de red de alcantarillado o suelo</td><td><b>ALTA (Significativo)</b></td><td>Poza de sedimentación impermeabilizada y retiro de lodos</td></tr>
+        <tr><td>Almacenamiento de químicos/combustibles</td><td>Potencial derrame de hidrocarburos o pinturas</td><td>Contaminación del suelo y subsuelo</td><td><b>ALTA (Significativo)</b></td><td>Bandejas de contención (110 %), piso impermeable y kit antiderrame</td></tr>
+        <tr><td>Operación general de obra</td><td>Consumo de agua potable y energía eléctrica</td><td>Agotamiento de recursos naturales</td><td><b>MEDIA</b></td><td>Meta &le; 50 L/trab/día, recirculación, luminarias LED y control ralentí</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function secOrganizacion() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>7.1. Estructura de Responsabilidades Ambientales</h4>
+        <p>El éxito del Plan Anual Ambiental de <b>ACG S.A.C.</b> descansa en la asignación clara de autoridad y responsabilidad en todos los niveles jerárquicos de la obra ICPNA Sede Lima Norte:</p>
+        <ul>
+          <li><b>Gerencia General:</b> Aprobar la Política Integrada SSOMA, asignar presupuesto y recursos para programas, monitoreos y disposición con EO-RS, y liderar la revisión anual por la dirección.</li>
+          <li><b>Gerencia de Operaciones y Residente de Obra:</b> Asegurar el cumplimiento diario del PAA en campo, exigir cláusulas ambientales a subcontratistas y proveer materiales de mitigación (mallas, cisternas, bandejas, estaciones ecológicas).</li>
+          <li><b>Jefe / Especialista SSOMA:</b> Gestionar la matriz de aspectos ambientales, coordinar monitoreos INACAL, administrar manifiestos RESPEL, ejecutar inspecciones y paralizar actividades ante riesgo grave de contaminación.</li>
+          <li><b>Maestros de Obra, Capataces y Trabajadores:</b> Segregar residuos según NTP 900.058, aplicar riego para control de polvo, cuidar el agua y energía, y reportar de inmediato cualquier incidente o fuga.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>ORGANIGRAMA DE GESTIÓN SSOMA — PROYECTO ICPNA</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1PCZxTSRKktQkp0VDs0zJZupUcU8PGvEm&sz=w1000" alt="Organigrama SSOMA">
+        <small>Línea de mando, supervisión ambiental y articulación con frentes y subcontratistas</small>
+      </div>
+    </div>
+  `;
+}
+
+function secSubcontratas() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>7.2. Control Ambiental de Clientes, Subcontratos y Proveedores</h4>
+        <p><b>ACG S.A.C.</b> ejerce control ambiental estricto sobre empresas subcontratistas, transportistas de RCD/RESPEL y proveedores de insumos en el campus ICPNA:</p>
+        <ul>
+          <li><b>Homologación Ambiental Previa:</b> Verificación de autorizaciones vigentes (registro EO-RS ante MINAM, autorización de transporte de residuos peligrosos, permisos de DME y CITV de unidades).</li>
+          <li><b>Cumplimiento del Plan Ambiental:</b> Adhesión contractual obligatoria al PAA, Política Integrada SSOMA y código de colores NTP 900.058.</li>
+          <li><b>Inducción y Capacitación:</b> Participación obligatoria del personal subcontratado en la inducción ambiental inicial y charlas diarias de 10 minutos.</li>
+          <li><b>Criterios de Compra Sostenible (Anexo 23):</b> Priorización de insumos con bajo contenido de compuestos orgánicos volátiles (COV), madera certificada y entrega obligatoria de Hojas de Datos de Seguridad (HDS).</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>FLUJO DE CONTROL Y COORDINACIÓN DE SUBCONTRATISTAS</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1Wma95Ia4gMYnlzwi8ypft99kILH0ysQF&sz=w1000" alt="Flujo Subcontratistas">
+        <small>Verificación documental, trazabilidad de transporte EO-RS y cumplimiento operativo en obra</small>
+      </div>
+    </div>
+  `;
+}
+
+function secResiduos() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>8.1. Gestión Integral de Residuos Sólidos (D.L. 1278 y D.S. 002-2022-VIVIENDA)</h4>
+        <p>El programa aplica la jerarquía de minimización, segregación en origen, reaprovechamiento y disposición final ambientalmente segura:</p>
+        <ul>
+          <li><b>Segregación en Fuente (NTP 900.058):</b> Estaciones ecológicas techadas y rotuladas en cada frente de trabajo con cilindros diferenciados por código de colores.</li>
+          <li><b>Residuos de Construcción y Demolición (RCD):</b> Acopio temporal humectado y cubierto; reaprovechamiento de concreto triturado, acero y madera (meta <b>&ge; 30 % valorización</b>) y evacuación del remanente mediante EO-RS hacia DME autorizado.</li>
+          <li><b>Residuos Peligrosos (RESPEL):</b> Almacén exclusivo con piso impermeabilizado, muro/bandeja de contención, extintor, ventilación, HDS y disposición final con emisión obligatoria de <b>Manifiestos de Manejo de Residuos Peligrosos</b>.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>FIGURA 13. JERARQUÍA DE GESTIÓN Y CÓDIGO DE COLORES (NTP 900.058)</b>
+        <svg viewBox="0 0 540 265" style="width:100%;max-width:540px;border-radius:6px;background:#03120d;border:1px solid #16523c">
+          <text x="135" y="22" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">JERARQUÍA DE GESTIÓN</text>
+          <polygon points="30,36 240,36 218,74 52,74" fill="#0b532b" stroke="#4ade80"/>
+          <text x="135" y="59" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">1. PREVENCIÓN / MINIMIZACIÓN</text>
+
+          <polygon points="55,78 215,78 195,116 75,116" fill="#084c46" stroke="#2dd4bf"/>
+          <text x="135" y="101" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">2. SEGREGACIÓN (100%)</text>
+
+          <polygon points="78,120 192,120 174,158 96,158" fill="#5c3806" stroke="#fbbf24"/>
+          <text x="135" y="143" fill="#ffffff" font-size="9.5" font-weight="bold" text-anchor="middle">3. VALORIZACIÓN RCD (≥30%)</text>
+
+          <polygon points="99,162 171,162 153,200 117,200" fill="#54121a" stroke="#f87171"/>
+          <text x="135" y="185" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">4. DISPOSICIÓN EO-RS</text>
+
+          <text x="395" y="22" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">CÓDIGO NTP 900.058</text>
+          <rect x="275" y="36" width="115" height="34" rx="5" fill="#ca8a04"/><text x="332" y="57" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">AMARILLO: Metales</text>
+          <rect x="400" y="36" width="120" height="34" rx="5" fill="#1d4ed8"/><text x="460" y="57" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">AZUL: Papel/Cartón</text>
+
+          <rect x="275" y="78" width="115" height="34" rx="5" fill="#e2e8f0"/><text x="332" y="99" fill="#0f172a" font-size="9.5" font-weight="bold" text-anchor="middle">BLANCO: Plásticos</text>
+          <rect x="400" y="78" width="120" height="34" rx="5" fill="#15803d"/><text x="460" y="99" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">VERDE: Vidrio</text>
+
+          <rect x="275" y="120" width="115" height="34" rx="5" fill="#78350f"/><text x="332" y="141" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">MARRÓN: Orgánicos</text>
+          <rect x="400" y="120" width="120" height="34" rx="5" fill="#1e293b" stroke="#64748b"/><text x="460" y="141" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">NEGRO: No Aprovech.</text>
+
+          <rect x="275" y="162" width="245" height="38" rx="5" fill="#b91c1c" stroke="#fca5a5"/><text x="397" y="185" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">ROJO: RESIDUOS PELIGROSOS (RESPEL / HDS)</text>
+          <text x="270" y="238" fill="#86efac" font-size="9.5" text-anchor="middle">Trazabilidad completa mediante Boletas de Pesaje DME y Manifiestos SIGERSOL</text>
+        </svg>
+        <small>Jerarquía de manejo de residuos y código de colores obligatorio en frentes de obra</small>
+      </div>
+    </div>
+  `;
+}
+
+function secAgua() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>9.1. Uso Eficiente y Meta de Consumo Hídrico</h4>
+        <p>El programa controla el abastecimiento (red pública SEDAPAL para consumo humano y cisternas autorizadas para procesos constructivos) estableciendo una meta máxima de <b>50 litros/trabajador/día</b>.</p>
+        <ul>
+          <li><b>Buenas Prácticas:</b> Grifos temporizados/ahorradores, mangueras con pistolas de corte automático, inspección semanal de fugas y medición mensual de consumo.</li>
+          <li><b>Reutilización:</b> Aprovechamiento de agua decantada y de pruebas hidráulicas para humectación de vías y control de polvo en demolición.</li>
+        </ul>
+        <h4>9.2. Control de Efluentes y Prevención de Vertimientos</h4>
+        <ul>
+          <li><b>Poza de Sedimentación:</b> Implementación de poza impermeabilizada de decantación para el lavado de herramientas y canaletas de mixer, reteniendo sólidos y neutralizando pH antes del retiro de lodos.</li>
+          <li><b>Aguas Residuales Domésticas:</b> Conexión autorizada a red sanitaria o mantenimiento periódico de baños portátiles mediante EO-RS certificada.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>TABLA 28. ESCENARIOS DE CONTROL DE CONSUMO HÍDRICO (50 L/TRAB/DÍA)</b>
+        <svg viewBox="0 0 540 245" style="width:100%;max-width:540px;border-radius:6px;background:#03120d;border:1px solid #16523c">
+          <text x="270" y="24" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">VOLUMEN MÁXIMO DIARIO PERMITIDO SEGÚN DOTACIÓN DE OBRA</text>
+          <line x1="55" y1="195" x2="500" y2="195" stroke="#2d6a4f" stroke-width="1.5"/>
+
+          <rect x="85" y="150" width="65" height="45" fill="#2dd4bf" rx="4"/>
+          <text x="117" y="143" fill="#5eead4" font-size="10" font-weight="bold" text-anchor="middle">1,500 L/día</text>
+          <text x="117" y="212" fill="#d1fae5" font-size="9.5" text-anchor="middle">30 trab.</text>
+
+          <rect x="190" y="120" width="65" height="75" fill="#4ade80" rx="4"/>
+          <text x="222" y="113" fill="#4ade80" font-size="10" font-weight="bold" text-anchor="middle">2,500 L/día</text>
+          <text x="222" y="212" fill="#d1fae5" font-size="9.5" text-anchor="middle">50 trab.</text>
+
+          <rect x="295" y="82" width="65" height="113" fill="#fbbf24" rx="4"/>
+          <text x="327" y="75" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">3,750 L/día</text>
+          <text x="327" y="212" fill="#d1fae5" font-size="9.5" text-anchor="middle">75 trab.</text>
+
+          <rect x="400" y="45" width="65" height="150" fill="#10b981" rx="4"/>
+          <text x="432" y="38" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">5,000 L/día</text>
+          <text x="432" y="212" fill="#d1fae5" font-size="9.5" text-anchor="middle">100 trab.</text>
+
+          <text x="270" y="234" fill="#86efac" font-size="9.5" text-anchor="middle">Control diario mediante lecturas de medidor y registros de cisterna (Anexo 7)</text>
+        </svg>
+        <small>Límites operativos diarios para garantizar eficiencia hídrica y cero desperdicio</small>
+      </div>
+    </div>
+  `;
+}
+
+function secAireRuido() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>10. Programa de Control de Emisiones y Calidad de Aire (D.S. N.º 003-2017-MINAM)</h4>
+        <ul>
+          <li><b>Control de Material Particulado:</b> Humectación programada (mínimo 3 veces/día o según condición de viento) en frentes de demolición, excavación y acopio; instalación de mallas raschel de alta densidad en todo el perímetro; uso de corte diamantado húmedo.</li>
+          <li><b>Transporte y Almacenamiento:</b> Cobertura total con lonas/toldos en volquetes antes de salir de obra; lavado de neumáticos en acceso; apilamiento cubierto de agregados y cemento.</li>
+          <li><b>Emisiones Gaseosas:</b> Exigencia de Certificado de Inspección Técnica Vehicular (CITV) vigente, mantenimiento preventivo de maquinaria y prohibición de ralentí prolongado (&gt; 5 minutos).</li>
+        </ul>
+        <h4>11. Programa de Control de Ruido y Vibraciones (D.S. N.º 085-2003-PCM)</h4>
+        <ul>
+          <li><b>Protección de Receptores Sensibles (Aulas ICPNA y Vecinos):</b> Instalación de cerramientos acústicos modulares hacia las zonas académicas activas; coordinación de horarios para demolición mecánica y corte de concreto exclusivamente en franja diurna autorizada.</li>
+          <li><b>Control en Fuente:</b> Uso de silenciadores operativos en compresoras y grupos electrógenos, aislamiento antivibratorio en equipos estacionarios y protocolo de atención de quejas vecinales en menos de 24 horas (Anexo 19).</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>JERARQUÍA DE CONTROLES AMBIENTALES EN FUENTE, MEDIO Y RECEPTOR</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=15IcSR0yGcAAiNg7Wx6qdTeYdxpObWEDn&sz=w1000" alt="Jerarquía de Controles Ambientales">
+        <small>Aplicación de controles de ingeniería (pantallas acústicas, corte húmedo, mallas) en obra</small>
+      </div>
+    </div>
+  `;
+}
+
+function secEnergia() {
+  return `
+    <h4>12. Programa de Uso Eficiente de Energía y Recursos Naturales</h4>
+    <ul>
+      <li><b>Eficiencia Energética:</b> Sustitución del 100 % de luminarias provisionales por tecnología LED de bajo consumo; aprovechamiento de iluminación natural en oficinas técnicas; desconexión total de tableros secundarios y equipos fuera de jornada.</li>
+      <li><b>Control de Combustibles:</b> Abastecimiento exclusivo en puntos impermeabilizados con bandeja de contención, control de horas-máquina y mantenimiento de filtros e inyectores para reducir el consumo específico de diésel.</li>
+      <li><b>Optimización de Materiales:</b> Modulación de acero y encofrados metálicos reutilizables, control de inventarios PEPS (Primero en Entrar, Primero en Salir) y digitalización de registros para reducir consumo de papel.</li>
+    </ul>
+  `;
+}
+
+function secCapacitacionMonitoreo() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>13. Capacitación y Sensibilización Ambiental</h4>
+        <ul>
+          <li><b>Inducción Ambiental Obligatoria (100 % Personal Nuevo):</b> Política Integrada, identificación de aspectos ambientales, código de colores NTP 900.058, ahorro de agua/energía y actuación ante derrames.</li>
+          <li><b>Charlas Diarias y Talleres Específicos:</b> Temas ambientales semanales en charlas de 10 minutos, talleres prácticos de manejo de RESPEL y kits antiderrame, y campañas en fechas ambientales clave.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>PROGRAMA DE CAPACITACIONES Y SENSIBILIZACIÓN EN OBRA</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1VA3ZtB3XepPW0JP72WCTBg38Dme2AEOL&sz=w1000" alt="Capacitaciones Ambientales">
+        <small>Formación continua del personal propio y subcontratado en gestión ambiental</small>
+      </div>
+    </div>
+
+    <h4>14. Inspecciones y Monitoreo Ambiental (Laboratorios Acreditados INACAL)</h4>
+    <table class="doc-table">
+      <thead><tr><th>Componente Ambiental</th><th>Parámetros Evaluados</th><th>Norma de Referencia</th><th>Frecuencia</th></tr></thead>
+      <tbody>
+        <tr><td><b>Calidad de Aire</b></td><td>Material Particulado PM10, PM2.5 y gases (CO, NO₂, SO₂)</td><td>D.S. N.º 003-2017-MINAM</td><td>Trimestral</td></tr>
+        <tr><td><b>Ruido Ambiental</b></td><td>Nivel de Presión Sonora Continuo Equivalente (LAeqT) diurno</td><td>D.S. N.º 085-2003-PCM</td><td>Trimestral</td></tr>
+        <tr><td><b>Calidad de Efluentes</b></td><td>pH, Sólidos Suspendidos Totales (SST), Aceites y Grasas</td><td>D.S. N.º 010-2019-VIVIENDA</td><td>Semestral</td></tr>
+        <tr><td><b>Inspecciones Internas</b></td><td>Puntos ecológicos, almacén RESPEL, kits antiderrame y polvo</td><td>Check-list Anexo 14</td><td>Semanal</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function secEmergencias() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>15. Plan de Respuesta ante Emergencias Ambientales</h4>
+        <p>Contempla protocolos inmediatos ante derrames de combustibles, aceites o pinturas, rotura de tuberías de agua/desagüe, emisión descontrolada de polvo o amagos de incendio:</p>
+        <ul>
+          <li><b>Equipamiento en Obra:</b> Kits antiderrame estratégicos en almacén central, zona de maquinaria y almacén RESPEL (paños y salchichas absorbentes, arena seca, pala antichispa, EPP químico y bolsas rojas).</li>
+          <li><b>Brigada Ambiental y Simulacros:</b> Brigadistas capacitados con ejecución de <b>2 simulacros ambientales anuales</b> (derrame de hidrocarburos y contingencia con residuos peligrosos).</li>
+        </ul>
+        <h4>16. Investigación de Incidentes Ambientales</h4>
+        <p>Todo incidente ambiental se reporta de inmediato al Supervisor SSOMA, se investiga mediante metodología de <b>Análisis de Causa Raíz (5 Porqués)</b> en un plazo máximo de 48 horas y genera acciones correctivas verificables.</p>
+      </div>
+      <div class="split-img-wrap">
+        <b>FLUJO DE RESPUESTA E INVESTIGACIÓN DE INCIDENTES</b>
+        <img class="split-img" src="https://drive.google.com/thumbnail?id=1FVTf1TcQ-rvvsdkdmy0vperh4r_49sMW&sz=w1000" alt="Flujo de Investigación de Incidentes">
+        <small>Protocolo de notificación, contención, investigación causa-raíz y cierre de acciones</small>
+      </div>
+    </div>
+  `;
+}
+
+function secAuditoriaIndicadores() {
+  return `
+    <h4>17. Auditorías Ambientales Internas y Externas</h4>
+    <p>Se ejecutan <b>auditorías internas semestrales</b> (Anexo 20) y auditorías de segunda parte a subcontratistas críticos (Anexo 22) para evaluar la conformidad frente al Plan Anual Ambiental, los compromisos del ITS y la norma ISO 14001:2015.</p>
+    <h4>18. Tablero de Indicadores y Estadísticas Ambientales</h4>
+    <table class="doc-table">
+      <thead><tr><th>Indicador Ambiental</th><th>Fórmula de Cálculo</th><th>Meta Anual</th><th>Frecuencia</th></tr></thead>
+      <tbody>
+        <tr><td><b>Segregación en Fuente</b></td><td>(Peso residuos segregados correctamente / Peso total generado) × 100</td><td><b>100 %</b></td><td>Mensual</td></tr>
+        <tr><td><b>Valorización de RCD</b></td><td>(Toneladas RCD reaprovechadas / Total toneladas RCD generadas) × 100</td><td><b>&ge; 30 %</b></td><td>Mensual</td></tr>
+        <tr><td><b>Disposición Autorizada EO-RS</b></td><td>(Toneladas dispuestas con EO-RS / Total toneladas evacuadas) × 100</td><td><b>100 %</b></td><td>Mensual</td></tr>
+        <tr><td><b>Consumo Hídrico Específico</b></td><td>Consumo total de agua (L) / N.º de trabajadores-día</td><td><b>&le; 50 L/trab/día</b></td><td>Mensual</td></tr>
+        <tr><td><b>Conformidad Monitoreos ECA</b></td><td>(Parámetros conformes con ECA / Total parámetros monitoreados) × 100</td><td><b>100 %</b></td><td>Trimestral</td></tr>
+        <tr><td><b>Índice de Incidentes Ambientales</b></td><td>N.º de derrames o eventos ambientales significativos</td><td><b>0 eventos</b></td><td>Mensual</td></tr>
+        <tr><td><b>Cumplimiento Capacitación</b></td><td>(Capacitaciones ejecutadas / Capacitaciones programadas) × 100</td><td><b>100 %</b></td><td>Mensual</td></tr>
+        <tr><td><b>Cierre de Acciones Correctivas</b></td><td>(Acciones cerradas en plazo / Total acciones abiertas) × 100</td><td><b>&ge; 90 %</b></td><td>Mensual</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function secMejoraRegistros() {
+  return `
+    <div class="split-container">
+      <div class="split-text">
+        <h4>19. Evaluación y Mejora Continua (Ciclo PHVA)</h4>
+        <p>El Sistema de Gestión Ambiental opera bajo el ciclo de mejora continua <b>Planificar – Hacer – Verificar – Actuar (PHVA)</b>:</p>
+        <ul>
+          <li><b>Revisión por la Dirección:</b> Evaluación semestral con la Gerencia General y Residencia de Obra sobre indicadores, auditorías, cumplimiento legal y suficiencia de recursos.</li>
+          <li><b>Tratamiento de No Conformidades:</b> Registro en Anexo 21, análisis de causas, implementación de acciones correctivas/preventivas y verificación de eficacia antes del cierre.</li>
+        </ul>
+      </div>
+      <div class="split-img-wrap">
+        <b>FIGURA 11. CICLO PHVA APLICADO AL PLAN ANUAL AMBIENTAL</b>
+        <svg viewBox="0 0 540 215" style="width:100%;max-width:540px;border-radius:6px;background:#03120d;border:1px solid #16523c">
+          <rect x="25" y="20" width="225" height="78" rx="8" fill="#084c46" stroke="#2dd4bf" stroke-width="1.5"/>
+          <text x="137" y="45" fill="#5eead4" font-size="11" font-weight="bold" text-anchor="middle">1. PLANIFICAR (PLAN)</text>
+          <text x="137" y="64" fill="#ecfdf5" font-size="9.5" text-anchor="middle">Línea Base ITS, Matriz IAA,</text>
+          <text x="137" y="79" fill="#ecfdf5" font-size="9.5" text-anchor="middle">Requisitos Legales y Metas</text>
+
+          <rect x="290" y="20" width="225" height="78" rx="8" fill="#0b532b" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="402" y="45" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">2. HACER (DO)</text>
+          <text x="402" y="64" fill="#ecfdf5" font-size="9.5" text-anchor="middle">5 Programas Ambientales,</text>
+          <text x="402" y="79" fill="#ecfdf5" font-size="9.5" text-anchor="middle">Capacitación y Control Operacional</text>
+
+          <rect x="290" y="118" width="225" height="78" rx="8" fill="#5c3806" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="402" y="143" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">3. VERIFICAR (CHECK)</text>
+          <text x="402" y="162" fill="#ecfdf5" font-size="9.5" text-anchor="middle">Inspecciones Semanales, Monitoreos</text>
+          <text x="402" y="177" fill="#ecfdf5" font-size="9.5" text-anchor="middle">ECA (INACAL) y Auditorías</text>
+
+          <rect x="25" y="118" width="225" height="78" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+          <text x="137" y="143" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">4. ACTUAR (ACT)</text>
+          <text x="137" y="162" fill="#ecfdf5" font-size="9.5" text-anchor="middle">Acciones Correctivas, Revisión</text>
+          <text x="137" y="177" fill="#ecfdf5" font-size="9.5" text-anchor="middle">por la Dirección y Mejora Continua</text>
+
+          <line x1="250" y1="59" x2="290" y2="59" stroke="#34d399" stroke-width="2"/>
+          <line x1="402" y1="98" x2="402" y2="118" stroke="#34d399" stroke-width="2"/>
+          <line x1="290" y1="157" x2="250" y2="157" stroke="#34d399" stroke-width="2"/>
+          <line x1="137" y1="118" x2="137" y2="98" stroke="#34d399" stroke-width="2"/>
+        </svg>
+        <small>Modelo de gestión ambiental continua alineado a ISO 14001:2015</small>
+      </div>
+    </div>
+
+    <h4>20. Mantenimiento de Registros y Tabla de 32 Anexos Operativos</h4>
+    <p>Todos los registros físicos y digitales se custodian en oficina SSOMA durante la ejecución de la obra y se conservan por un periodo mínimo de <b>5 años</b> para fiscalización ambiental y entrega al cliente ICPNA:</p>
+    <div class="program-list">
+      ${annexesList.map(a => `<div class="program-item"><span>${a}</span><span class="badge-ctrl">✓ Formato Controlado</span></div>`).join("")}
+    </div>
+  `;
+}
+
+const data = {
+  "Introducción": {
+    "0. Presentación del Plan": secIntroduccion(),
+    "0.1. Programas de Gestión Vinculados": secProgramasVinculados(),
+    "Terminología Ambiental": secTerminologia()
+  },
+  "Alcance y Línea Base": {
+    "1. Alcance del Plan": secAlcance(),
+    "2. Línea Base Ambiental": secLineaBase()
+  },
+  "Política y Objetivos": {
+    "3. Política Ambiental": secPolitica(),
+    "4. Objetivos y Metas": secObjetivos(),
+    "5. Marco Legal Aplicable": secMarcoLegal()
+  },
+  "Aspectos e Impactos": {
+    "6. Matriz IAA y Controles": secAspectos()
+  },
+  "Organización y Resp.": {
+    "7.1. Roles y Organigrama": secOrganizacion(),
+    "7.2. Subcontratas y Proveedores": secSubcontratas()
+  },
+  "Programas Ambientales": {
+    "8. Gestión de Residuos Sólidos": secResiduos(),
+    "9. Gestión del Recurso Hídrico": secAgua(),
+    "10 y 11. Aire, Ruido y Vibraciones": secAireRuido(),
+    "12. Energía y Recursos": secEnergia()
+  },
+  "Capacitación e Inspecc.": {
+    "13 y 14. Capacitación y Monitoreo": secCapacitacionMonitoreo()
+  },
+  "Emergencias e Incidentes": {
+    "15 y 16. Emergencias e Incidentes": secEmergencias()
+  },
+  "Auditoría e Indicadores": {
+    "17 y 18. Auditorías e Indicadores": secAuditoriaIndicadores()
+  },
+  "Mejora y Registros": {
+    "19 y 20. Mejora y 32 Anexos": secMejoraRegistros()
+  }
+};
+
+const teamMembers = [
+  { name: "Ore Llamoctanta, Andy Jean Pierre", code: "23170297", photo: "https://drive.google.com/thumbnail?id=1SBTfoBTBDG30htHxZlII8e_FOK5SqlWa&sz=w500" },
+  { name: "Espinoza Contreras, Arnol Yamier", code: "23170111", photo: "https://drive.google.com/thumbnail?id=1QDjd2Hrtm88UrwHw9eDG6FPeZp2kCWAz&sz=w500" },
+  { name: "Nuñuvero Ramirez, Tania Erika", code: "23170296", photo: "https://drive.google.com/thumbnail?id=1KnsZbA0nklgbCnBWb6kT7vQT4WizNEWf&sz=w500" },
+  { name: "Lucero Cabudiva, Martin Fernando", code: "23170293", photo: "image_c3bbe2.png", fallback: "https://drive.google.com/thumbnail?id=1QeDawvTH347DZJbyRGYhhxQbLmFJZUma&sz=w500" },
+  { name: "Mamani Fernández, Cristian Eugenio", code: "23170294", photo: "https://drive.google.com/thumbnail?id=18XcIlp_vVLrDw4Drgavh9E1vlQn87HYb&sz=w500" }
+];
+
+const groups = [
+  ["Inicio","Integrantes","Introducción","Alcance y Línea Base","Política y Objetivos","Aspectos e Impactos","Organización y Resp."],
+  ["Programas Ambientales","Capacitación e Inspecc.","Emergencias e Incidentes","Auditoría e Indicadores","Mejora y Registros","Panel Resumen"]
+];
+
+function renderNav(){
+  groups.forEach((g,i)=>{
+    const row=document.getElementById("nav"+(i+1));
+    row.style.gridTemplateColumns = `repeat(${g.length}, 1fr)`;
+    g.forEach(name=>{
+      const b=document.createElement("button");
+      b.textContent=name; b.onclick=()=>show(name); b.dataset.name=name;
+      row.appendChild(b);
+    });
+  });
+}
+
+function active(name){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.name===name));
+}
+
+function show(name){
+  active(name);
+  const main=document.getElementById("main");
+
+  if(name==="Inicio"){
+    main.innerHTML=`<div class="home">
+      <iframe class="video-frame" src="https://drive.google.com/file/d/14tYDe5dwf7YztPUapnPgI-66p-hNolg8/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>`;
+    return;
+  }
+
+  if(name==="Integrantes"){
+    let cardsHtml = teamMembers.map(m => `
+      <div class="member-card">
+        <div class="member-photo-slot">
+          ${m.photo ? `<img src="${m.photo}" alt="${m.name}" ${m.fallback ? `onerror="this.onerror=null;this.src='${m.fallback}';"` : ""}>` : `<span style="font-size:12px;color:#34d399">[ Foto ]</span>`}
+        </div>
+        <div class="member-name">${m.name}</div>
+        <div class="member-code">${m.code}</div>
+        <div class="member-role">Integrante</div>
+      </div>
+    `).join("");
+
+    main.innerHTML = `
+      <div class="team-container">
+        <div class="team-header">
+          <h2>GRUPO N° 5</h2>
+        </div>
+        <div class="team-grid">
+          ${cardsHtml}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if(name==="Panel Resumen"){
+    main.innerHTML = `
+      <div class="dash-container">
+        <div class="dash-topbar">
+          <div class="dash-title-group">
+            <div class="dash-cal-icon">🌿</div>
+            <div class="dash-titles">
+              <h2>Plan Anual de Gestión Ambiental (PAA)</h2>
+              <h3>ACG SAC – Obra ICPNA Sede Lima Norte (Independencia) | UNMSM - 2026</h3>
+              <p>Trabajando por una construcción sostenible y libre de contaminación</p>
+            </div>
+          </div>
+          <div class="dash-top-right">
+            <div class="dash-gen-date">
+              <span>📅</span>
+              <span>Año de Ejecución:<br><b>2026</b></span>
+            </div>
+            <div class="dash-year-pill">ISO 14001</div>
+          </div>
+        </div>
+
+        <div class="dash-kpis">
+          <div class="kpi-card blue"><div class="kpi-ico">📑</div><div class="kpi-info"><small>Capítulos del Plan</small><b>21</b><span>Estructura integral</span></div></div>
+          <div class="kpi-card green"><div class="kpi-ico">♻️</div><div class="kpi-info"><small>Valorización RCD</small><b>≥30%</b><span>Segregación 100%</span></div></div>
+          <div class="kpi-card amber"><div class="kpi-ico">💧</div><div class="kpi-info"><small>Meta Hídrica</small><b>50 L</b><span>Por trabajador / día</span></div></div>
+          <div class="kpi-card red"><div class="kpi-ico">⚠️</div><div class="kpi-info"><small>Derrames Significativos</small><b>0</b><span>Meta Cero Incidentes</span></div></div>
+          <div class="kpi-card purple"><div class="kpi-ico">📎</div><div class="kpi-info"><small>Anexos Operativos</small><b>32</b><span>Registros Controlados</span></div></div>
+        </div>
+
+        <div class="dash-progress-box">
+          <div class="dash-progress-title"><span>⬆ Cumplimiento General del Plan Anual Ambiental</span><span style="color:#ffffff">35%</span></div>
+          <div class="dash-prog-bar"><div class="dash-prog-fill"></div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-panel">
+            <div class="dash-panel-header"><span class="icon">☵</span><span>Programas y Actividades Ambientales Clave</span></div>
+            <div class="dash-table-wrap">
+              <table class="dtable">
+                <thead><tr><th>Cap.</th><th>Programa / Actividad</th><th>Responsable</th><th>Frecuencia</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>2</td><td>Línea Base Ambiental e ITS (Carta N.º 926-2021)</td><td>Jefe SSOMA</td><td>Inicial</td><td><span class="pill completada">Completada</span></td></tr>
+                  <tr><td>6</td><td>Matriz de Aspectos e Impactos Ambientales</td><td>Jefe SSOMA</td><td>Trimestral</td><td><span class="pill completada">Completada</span></td></tr>
+                  <tr><td>8</td><td>Segregación NTP 900.058 y Valorización RCD (&ge;30%)</td><td>Supervisores / SSOMA</td><td>Permanente</td><td><span class="pill en-proceso">En proceso</span></td></tr>
+                  <tr><td>9</td><td>Control Hídrico (&le;50 L/trab/día) y Poza Decantación</td><td>Residente / Frente</td><td>Permanente</td><td><span class="pill en-proceso">En proceso</span></td></tr>
+                  <tr><td>10</td><td>Humectación de Vías y Monitoreo Calidad de Aire</td><td>SSOMA / Lab. INACAL</td><td>Trimestral</td><td><span class="pill en-proceso">En proceso</span></td></tr>
+                  <tr><td>11</td><td>Pantallas Acústicas y Monitoreo Ruido Diurno</td><td>SSOMA / Lab. INACAL</td><td>Trimestral</td><td><span class="pill en-proceso">En proceso</span></td></tr>
+                  <tr><td>15</td><td>Simulacro de Control de Derrames Ambientales</td><td>Brigada Ambiental</td><td>Semestral</td><td><span class="pill pendiente">Pendiente</span></td></tr>
+                  <tr><td>17</td><td>Auditoría Interna del Sistema de Gestión Ambiental</td><td>Auditor Interno</td><td>Semestral</td><td><span class="pill pendiente">Pendiente</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn-see-all" onclick="show('Mejora y Registros')">📥 Ver los 32 anexos operativos →</button>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-panel-header"><span class="icon">🌿</span><span>Distribución de Controles Ambientales</span></div>
+            <div class="donut-section">
+              <div class="donut-svg-wrap"><div class="donut-ring"><div class="donut-inner"><b>100%</b><small>cobertura</small></div></div></div>
+              <div class="donut-legend">
+                <div class="legend-row"><span class="legend-label"><i class="legend-dot" style="background:#10b981"></i> Residuos Sólidos (RCD/RESPEL)</span><span class="legend-val"><b>35%</b></span></div>
+                <div class="legend-row"><span class="legend-label"><i class="legend-dot" style="background:#4ade80"></i> Calidad de Aire y Polvo</span><span class="legend-val"><b>25%</b></span></div>
+                <div class="legend-row"><span class="legend-label"><i class="legend-dot" style="background:#f59e0b"></i> Recurso Hídrico y Efluentes</span><span class="legend-val"><b>20%</b></span></div>
+                <div class="legend-row"><span class="legend-label"><i class="legend-dot" style="background:#2dd4bf"></i> Ruido y Vibraciones</span><span class="legend-val"><b>10%</b></span></div>
+                <div class="legend-row"><span class="legend-label"><i class="legend-dot" style="background:#f43f5e"></i> Energía e Insumos</span><span class="legend-val"><b>10%</b></span></div>
+              </div>
+            </div>
+
+            <div class="dash-panel-header" style="margin-bottom:0"><span class="icon">📅</span><span>Cronograma Mensual Ambiental (2026)</span></div>
+            <div class="bchart">
+              <div class="bcol"><div class="bstack" style="height:40px"><div class="b-seg-done" style="height:100%"></div></div><small>Ene</small></div>
+              <div class="bcol"><div class="bstack" style="height:48px"><div class="b-seg-done" style="height:100%"></div></div><small>Feb</small></div>
+              <div class="bcol"><div class="bstack" style="height:55px"><div class="b-seg-prog" style="height:50%"></div><div class="b-seg-done" style="height:50%"></div></div><small>Mar</small></div>
+              <div class="bcol"><div class="bstack" style="height:60px"><div class="b-seg-prog" style="height:75%"></div><div class="b-seg-wait" style="height:25%"></div></div><small>Abr</small></div>
+              <div class="bcol"><div class="bstack" style="height:65px"><div class="b-seg-wait" style="height:40%"></div><div class="b-seg-prog" style="height:60%"></div></div><small>May</small></div>
+              <div class="bcol"><div class="bstack" style="height:70px"><div class="b-seg-wait" style="height:35%"></div><div class="b-seg-prog" style="height:65%"></div></div><small>Jun</small></div>
+              <div class="bcol"><div class="bstack" style="height:45px"><div class="b-seg-prog" style="height:100%"></div></div><small>Jul</small></div>
+              <div class="bcol"><div class="bstack" style="height:50px"><div class="b-seg-wait" style="height:100%"></div></div><small>Ago</small></div>
+              <div class="bcol"><div class="bstack" style="height:68px"><div class="b-seg-wait" style="height:45%"></div><div class="b-seg-prog" style="height:55%"></div></div><small>Sep</small></div>
+              <div class="bcol"><div class="bstack" style="height:55px"><div class="b-seg-done" style="height:40%"></div><div class="b-seg-wait" style="height:60%"></div></div><small>Oct</small></div>
+              <div class="bcol"><div class="bstack" style="height:78px"><div class="b-seg-wait" style="height:35%"></div><div class="b-seg-prog" style="height:40%"></div><div class="b-seg-done" style="height:25%"></div></div><small>Nov</small></div>
+              <div class="bcol"><div class="bstack" style="height:65px"><div class="b-seg-wait" style="height:30%"></div><div class="b-seg-prog" style="height:70%"></div></div><small>Dic</small></div>
+            </div>
+            <div class="bchart-legend">
+              <span><i class="legend-dot" style="background:#4ade80"></i> Completadas</span>
+              <span><i class="legend-dot" style="background:#f59e0b"></i> En proceso</span>
+              <span><i class="legend-dot" style="background:#f43f5e"></i> Pendientes</span>
+            </div>
+
+            <div class="safety-quote-card">
+              <div class="shield-icon">🌿</div>
+              <div class="safety-quote-text">Construir con responsabilidad hoy,<br>es preservar el ambiente del mañana.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const subs=data[name]||{};
+  const keys=Object.keys(subs);
+  main.innerHTML=`<div class="module"><aside class="sidebar"><h3>${name.toUpperCase()}</h3><div id="subnav"></div></aside><section class="card"><h2 id="title"></h2><div id="content" class="content"></div></section></div>`;
+  const subnav=document.getElementById("subnav");
+  keys.forEach((key,i)=>{
+    const b=document.createElement("button"); b.textContent=key; b.onclick=()=>selectSub(key,b);
+    subnav.appendChild(b);
+    if(i===0) selectSub(key,b);
+  });
+}
+
+function selectSub(key,button){
+  document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("title").textContent=key.toUpperCase();
+
+  const rawContent = (Object.values(data).flatMap(x=>Object.entries(x)).find(([k])=>k===key)||["","Sección en desarrollo."])[1];
+  document.getElementById("content").innerHTML = rawContent;
+}
+
+renderNav(); show("Inicio");
+</script>
+</body>
+</html>
